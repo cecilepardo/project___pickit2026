@@ -1,0 +1,128 @@
+.hero {
+  position: relative;
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.hero-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-title {
+  color: var(--color-title);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 900;
+}
+
+.hero-subtitle {
+  color: var(--color-secondary-text);
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.hero-illustration-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-illustration {
+  max-width: 100%;
+  border-radius: var(--b-radius);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.4s var(--spring-bounce);
+}
+
+/* Animations */
+.hero-anim--content {
+  animation: slideInLeft 0.8s var(--smooth-ease);
+}
+
+.hero-anim--image {
+  animation: slideInRight 1s var(--smooth-ease);
+}
+
+.hero-anim--cta {
+  animation: fadeInUp 1s var(--smooth-ease) 0.3s backwards;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 3rem 2rem;
+  }
+
+  .hero-container {
+    flex-direction: column-reverse;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .hero-content,
+  .hero-subtitle {
+    max-width: 100%;
+  }
+
+  .hero-illustration {
+    max-width: 90%;
+  }
+
+  .hero-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,38 @@
+.theme-toggle-btn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0.35rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle-btn::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 2px;
+  background-color: var(--color-btn);
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle-btn:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--color-btn);
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  width: 26px;
+  height: 26px;
+  fill: var(--color-primary-text);
+  transition: fill 0.3s ease;
+}

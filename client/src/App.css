@@ -1,0 +1,474 @@
+/** biome-ignore-all lint/complexity/noImportantStyles: I used !important to overwrite browser */
+/** biome-ignore-all lint/style/noDescendingSpecificity: ::-webkit-calendar-picker-indicator- to change color of the calendar icon on date input */
+
+/* ========================================
+   PICKIT - DESIGN SYSTEM
+   Author: Pickit team
+   Description: Global styles and design tokens
+   Version: 2.0.0
+   ======================================== */
+
+/* ==== CSS Variable Declarations ==== */
+
+:root {
+  /* System colors */
+  --color-bg: #e4e4e4;
+  --color-primary: #6fa536;
+  --color-secondary: #ff6b35;
+  --color-accent: #2d5016;
+  --color-green-light: #aed581;
+
+  /* Surfaces & Cards */
+  --color-card: #ffffff;
+  --color-card-hover: #f0f4e8;
+
+  /* Text */
+  --color-title: #1f3a0d;
+  --color-primary-text: #2d5016;
+  --color-secondary-text: #4a6b2e;
+  --color-dark-text: #1a1a1a;
+
+  /* Buttons */
+  --color-btn: #306900;
+  --color-btn-hover: #2d5016;
+  --color-btn-text: #f0f4e8;
+
+  /* Primary button */
+  --color-btn-primary: #6fa536;
+  --color-btn-primary-text: #ffffff;
+
+  /* Secondary button */
+  --color-btn-secondary: #e65100;
+  --color-btn-secondary-hover: #ff6f00;
+
+  /* Smooth shadows */
+  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.1);
+  --shadow-soft-hover: 0 10px 25px rgba(15, 22, 8, 0.22);
+
+  /* Animations */
+  --smooth-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Border radius */
+  --b-radius: 20px;
+  --b-radius-sm: 12px;
+  --b-radius-lg: 28px;
+  --b-radius-full: 999px;
+}
+
+/* for mobile */
+@media (max-width: 640px) {
+  :root {
+    --b-radius: 16px;
+    --b-radius-sm: 10px;
+    --b-radius-lg: 22px;
+  }
+}
+
+/* === Dark Theme === */
+:root[data-theme="dark"] {
+  --color-bg: #282727;
+  --color-primary: #9ccc65;
+  --color-secondary: #ff8a65;
+  --color-accent: #c5e1a5;
+  --color-green-light: #7cb342;
+
+  /* Surfaces & Cards */
+  --color-card: #263319;
+  --color-card-hover: #2f4020;
+
+  /* Text */
+  --color-title: #e8f5e9;
+  --color-primary-text: #c5e1a5;
+  --color-secondary-text: #9ccc65;
+  --color-dark-text: #e0e0e0;
+
+  /* Buttons */
+  --color-btn: #ccff33;
+  --color-btn-hover: #7cb342;
+  --color-btn-text: #1a2410;
+
+  /* Primary */
+  --color-btn-primary: #9ccc65;
+  --color-btn-primary-text: #1a2410;
+
+  /* Secondary */
+  --color-btn-secondary: #ffab91;
+  --color-btn-secondary-hover: #ff8a65;
+
+  /* Smooth shadows */
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-soft-hover: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ==== Global Resets and Base Styles ==== */
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+}
+
+/* ==== Typography ==== */
+h1,
+h2,
+h3,
+h4,
+h5,
+strong,
+.cta {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+}
+
+span,
+p,
+a,
+em,
+div,
+ul,
+li,
+button,
+input,
+textarea {
+  font-family: "Google Sans", sans-serif;
+}
+
+/* Responsive font sizes with clamp */
+
+h1 {
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+}
+
+h4 {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.3;
+}
+
+h5 {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.35;
+}
+
+p {
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.6;
+}
+
+/* ==== Body ==== */
+body {
+  background: var(--color-bg);
+  color: var(--color-primary-text);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ==== Buttons Base ==== */
+button {
+  cursor: pointer;
+  font-weight: 600;
+  transform-origin: center;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: solid 3px var(--color-btn) !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Ensure links are always interactive (fix for reveal animations) */
+a {
+  pointer-events: auto !important;
+}
+
+/* cta class for main call-to-action buttons */
+.cta {
+  position: relative;
+  padding: 0.7rem 1.8rem;
+  color: var(--color-btn-text);
+  background: var(--color-btn);
+  border-radius: var(--b-radius-full);
+  font-weight: 500;
+  border: none;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  &:hover {
+    background: var(--color-btn-hover);
+    font-weight: 700;
+    box-shadow: var(--shadow-soft-hover);
+  }
+}
+
+/* Disabled state */
+.cta.disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+  background: var(--color-secondary-text);
+  color: var(--color-bg);
+}
+
+/* Uncorrect state */
+.cta.uncorrect {
+  background: var(--color-secondary);
+  color: white;
+}
+
+.warning.btn-uncorrect {
+  background: var(--color-secondary);
+  color: white;
+}
+
+/* Primary Button */
+.primary {
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  background: var(--color-primary);
+  color: white;
+  border-radius: var(--b-radius-sm);
+  overflow: hidden;
+  &:hover {
+    background: var(--color-btn-primary);
+    box-shadow: var(--shadow-soft-hover);
+    filter: brightness(1.1);
+  }
+}
+
+/* Secondary Button */
+.secondary {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0.65rem 1.4rem;
+  border: 0.13rem solid var(--color-btn-secondary);
+  color: var(--color-dark-text);
+  border-radius: var(--b-radius-sm);
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  &:hover {
+    background: var(--color-btn-secondary-hover);
+    box-shadow: var(--shadow-soft-hover);
+    color: white;
+  }
+}
+
+/* États disabled */
+.primary.disabled,
+.secondary.disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+  background: var(--color-card);
+  color: var(--color-secondary-text);
+
+  &:hover {
+    transform: translate(0, 0);
+  }
+}
+
+/* uncorrect state with orange color */
+.primary.uncorrect,
+.secondary.uncorrect {
+  background: var(--color-secondary);
+  color: white;
+}
+
+.primary.uncorrect:hover,
+.secondary.uncorrect:hover {
+  background: #f57c00;
+}
+
+/* ==== Input Styles ==== */
+input {
+  color: var(--color-primary-text);
+  background-color: var(--color-card);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--b-radius-sm);
+  border: none;
+  transition: all 0.3s var(--smooth-ease);
+  font-size: 15px;
+}
+
+input::placeholder {
+  opacity: 0.5;
+  color: var(--color-primary-text);
+  font-style: italic;
+}
+
+input.uncorrect {
+  animation: wiggle-soft 0.5s ease;
+}
+
+/* Input date specific */
+input[type="date"] {
+  padding: 0.7rem 1.25rem;
+  color: var(--color-primary-text);
+}
+
+:root[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0);
+  cursor: pointer;
+}
+
+input[type="date"]:hover::-webkit-calendar-picker-indicator {
+  transform: scale(1.15);
+}
+
+/* Textarea */
+textarea {
+  color: var(--color-primary-text);
+  background-color: var(--color-card);
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--b-radius-sm);
+  border: none;
+  transition: all 0.3s var(--smooth-ease);
+  resize: vertical;
+  min-height: 100px;
+}
+
+textarea:focus,
+textarea:hover {
+  background-color: var(--color-card-hover);
+  outline: none;
+}
+
+/* ==== Accessible hidden class for screen reader ==== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==== Animation scroll reveal ==== */
+
+.reveal:not(a):not(button) {
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+}
+
+a.reveal,
+button.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal.is-visible {
+  animation: revealFadeUp 0.9s var(--smooth-ease) forwards;
+  pointer-events: auto;
+}
+
+.reveal-stagger > *:not(a):not(button) {
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+}
+
+.reveal-stagger > a,
+.reveal-stagger > button {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-stagger.is-visible > * {
+  animation: revealFadeUp 0.9s var(--smooth-ease) forwards;
+  pointer-events: auto;
+}
+
+.reveal-stagger.is-visible > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(5) {
+  animation-delay: 200ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(6) {
+  animation-delay: 250ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(7) {
+  animation-delay: 300ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(8) {
+  animation-delay: 350ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(9) {
+  animation-delay: 400ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(10) {
+  animation-delay: 450ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(11) {
+  animation-delay: 500ms;
+}
+
+.reveal-stagger.is-visible > *:nth-child(12) {
+  animation-delay: 550ms;
+}
+
+@keyframes revealFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+}
